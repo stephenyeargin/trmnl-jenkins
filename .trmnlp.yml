@@ -20,5 +20,11 @@ variables:
   trmnl: {
     plugin_settings: {
       instance_name: 'Jenkins'
+    },
+    user: {
+      locale: 'en-US',
+      time_zone: Central Time (US & Canada),
+      time_zone_iana: America/Chicago,
+      utc_offset: -21600
     }
   }

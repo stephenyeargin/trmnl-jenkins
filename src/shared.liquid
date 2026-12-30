@@ -141,7 +141,7 @@ Jenkins CI
       <td>
         <span class="label label--small">
         {% if job.lastSuccessfulBuild and job.lastSuccessfulBuild.timestamp %}
-        {{ job.lastSuccessfulBuild.timestamp | divided_by: 1000 | date: '%-d %b %l:%M %P' }}
+        {{ job.lastSuccessfulBuild.timestamp | divided_by: 1000 | plus: trmnl.user.utc_offset | date: '%-d %b %l:%M %P' }}
         {% if job.lastSuccessfulBuild.number %}
         <span class="label label--small label--outline ml--1">{{ job.lastSuccessfulBuild.number }}</div>
         {% endif %}
@@ -153,7 +153,7 @@ Jenkins CI
       <td>
         <span class="label label--small">
         {% if job.lastFailedBuild and job.lastFailedBuild.timestamp %}
-        {{ job.lastFailedBuild.timestamp | divided_by: 1000 | date: '%-d %b %l:%M %P' }}
+        {{ job.lastFailedBuild.timestamp | divided_by: 1000 | plus: trmnl.user.utc_offset | date: '%-d %b %l:%M %P' }}
         {% if job.lastFailedBuild.number %}
         <span class="label label--small label--outline ml--1">{{ job.lastFailedBuild.number }}</span>
         {% endif %}
@@ -263,7 +263,7 @@ Jenkins CI
       </td>
       {% unless is_compact == true %}
       <td>
-        <span class="label label--small">{{ build.timestamp | divided_by: 1000 | date: '%-d %b %l:%M %P' }}</span>
+        <span class="label label--small">{{ build.timestamp | divided_by: 1000 | plus: trmnl.user.utc_offset | date: '%-d %b %l:%M %P' }}</span>
       </td>
       <td>
         <span class="label label--small">
